@@ -1,0 +1,51 @@
+{
+  "heading": {
+    "name": "Sourabh Bajaj",
+    "email": "sourabh@sourabhbajaj.com",
+    "website": "https://sourabhbajaj.com/",
+    "mobile": "+1-123-456-7890"
+  },
+  "education": [
+    {
+      "institution": "Georgia Institute of Technology",
+      "location": "Atlanta, GA",
+      "degree": "Master of Science in Computer Science; GPA: 4.00",
+      "date": "Aug 2012 -- Dec 2013"
+    },
+    {
+      "institution": "",
+      "location": "",
+      "degree": "",
+      "date": ""
+    }
+  ],
+  "experience": [
+    {
+      "company": "Google",
+      "location": "Mountain View, CA",
+      "position": "Software Engineer",
+      "date": "Oct 2016 -- Present",
+      "items_list": [
+        {
+          "topic": "TensorFlow",
+          "description": "Worked on APIs and performance."
+        },
+        {
+          "topic": "Apache Beam",
+          "description": "Unified model for batch processing."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "QuantSoftware Toolkit",
+      "description": "Open source Python library for financial data analysis.",
+      "items_list": []
+    }
+  ],
+  "skills": {
+    "languages": "Scala, Python, JavaScript, C++, SQL, Java",
+    "technologies": "AWS, Play, React, Kafka, GCE"
+  }
+}
