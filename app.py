@@ -160,11 +160,23 @@ if st.button("🚀 开始生成简历 PDF", type="primary"):
     compiled = False
     with st.spinner("正在用 pdflatex 编译 PDF，请稍候..."):
         try:
+            # 查找 pdflatex 路径（支持 MiKTeX 自定义安装路径）
+            pdflatex_cmd = 'pdflatex'
+            possible_paths = [
+                r'D:\MikTex\miktex\bin\x64\pdflatex.exe',
+                r'C:\Program Files\MiKTeX\miktex\bin\x64\pdflatex.exe',
+                r'C:\texlive\2025\bin\windows\pdflatex.exe',
+            ]
+            for p in possible_paths:
+                if os.path.exists(p):
+                    pdflatex_cmd = p
+                    break
+
             result = subprocess.run(
-                ['pdflatex', '-interaction=nonstopmode', '-jobname=temp_resume', temp_tex_path],
+                [pdflatex_cmd, '-interaction=nonstopmode', '-jobname=temp_resume', temp_tex_path],
                 capture_output=True,
                 text=True,
-                timeout=60
+                timeout=300
             )
 
             # 检查 PDF 是否成功生成
@@ -175,7 +187,7 @@ if st.button("🚀 开始生成简历 PDF", type="primary"):
                 st.error("❌ PDF 编译失败，生成的文件无效")
 
         except FileNotFoundError:
-            st.error("❌ 未找到 pdflatex 命令。请安装 MacTeX：\nbrew install mactex-basic")
+            st.error("❌ 未找到 pdflatex 命令。请安装 LaTeX 环境：\nWindows: 安装 MiKTeX (https://miktex.org/) 或 TeX Live (https://www.tug.org/texlive/)\nmacOS: brew install mactex-basic\nLinux: sudo apt-get install texlive")
         except subprocess.TimeoutExpired:
             st.error("❌ LaTeX 编译超时（超过 60 秒）")
         except Exception as e:
@@ -199,4 +211,4 @@ if st.button("🚀 开始生成简历 PDF", type="primary"):
                 mime="application/pdf"
             )
     else:
-        st.error("❌ 编译失败。请检查本地是否正确安装了 MacTeX，并查看上述错误信息。")
+        st.error("❌ 编译失败。请检查本地是否正确安装了 LaTeX，并查看上述错误信息。")
