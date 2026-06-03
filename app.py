@@ -181,6 +181,9 @@ if st.button("🚀 开始生成简历 PDF", type="primary"):
 
             # 检查 PDF 是否成功生成
             if os.path.exists('temp_resume.pdf') and os.path.getsize('temp_resume.pdf') > 1000:
+                # 删除已存在的 resume.pdf（Windows 不允许直接覆盖）
+                if os.path.exists('resume.pdf'):
+                    os.remove('resume.pdf')
                 os.rename('temp_resume.pdf', 'resume.pdf')
                 compiled = True
             else:
