@@ -1,64 +1,86 @@
-# Jake's Resume 简历生成 (Streamlit 版)
+# Jake's Resume Generator
 
-本项目是一个基于 Streamlit 框架与 Jinja2 模板引擎的本地化简历生成工具。用户通过可视化 Web 界面输入结构化数据，系统将自动完成 LaTeX 特殊字符转义、模板渲染，并调用本地编译引擎输出标准的 PDF 简历。
+A Streamlit web app that turns structured form input into a polished LaTeX-compiled PDF resume. Fill in your details, click generate, download the PDF — no LaTeX knowledge required.
 
----
+> **Template credit**: The underlying LaTeX resume template is adapted from [Sourabh Bajaj's excellent open-source resume](https://github.com/sb2nov/resume), licensed under MIT.
 
-## 功能特性
+## Features
 
-* **数据与排版分离**：排版样式由 `template.tex` 统一控制，数据通过前端表单动态注入，无需直接修改 LaTeX 源代码。
-* **自动字符转义**：内置特殊字符清洗机制，自动处理 `&`、`%`、`$`、`#`、`_`、`{`、`}` 等 LaTeX 保留字符，防止编译中断。
-* **本地数据持久化**：表单提交后，输入的结构化数据将自动以 JSON 格式备份至本地 `data.json`，便于后续复用或修改。
-* **即时编译反馈**：通过 Python `subprocess` 模块调用本地环境的 `pdflatex` 进行实时编译，并直接在前端提供 PDF 下载。
+- **WYSIWYG form** — Fill in sections (personal info, education, experience, projects, skills) through a browser UI. You never touch `.tex` files.
+- **Automatic LaTeX escaping** — Characters like `&`, `%`, `$`, `#`, `_`, `{`, `}` are sanitized so compilation doesn't break.
+- **Instant PDF generation** — Calls `pdflatex` on your machine and serves the output for download directly in the browser.
+- **Local JSON persistence** — Your last submission is saved to `data.json`, so you can reopen the app and pick up where you left off.
 
----
+## Prerequisites
 
-## 环境准备
+| Dependency | Version | Notes |
+|---|---|---|
+| Python | ≥ 3.7 | |
+| A TeX distribution | — | Must provide the `pdflatex` command on `PATH` |
 
-### 1. Python 环境
-* Python 3.7 或更高版本。
+### Installing a TeX distribution
 
-### 2. LaTeX 编译工具
-系统的核心编译依赖于命令行中的 `pdflatex` 程序。请根据操作系统安装对应的 TeX 发行版：
-* **macOS**: 建议安装 MacTeX（可通过命令行 `brew install mactex-basic` 部署轻量版本）。
-* **Windows**: 建议安装 TeX Live 或 MiKTeX，并确保其可执行文件路径已添加至系统环境变量 `PATH`。
-* **Linux**: 安装 `texlive-latex-base` 及相关常用宏包。
+- **Windows** — [MiKTeX](https://miktex.org/) or [TeX Live](https://tug.org/texlive/). Ensure the `bin` folder is in your `PATH`.
+- **macOS** — `brew install --cask mactex` (full) or `brew install mactex-basic` (lightweight).
+- **Linux** — `sudo apt install texlive-latex-base texlive-latex-extra` (Debian/Ubuntu) or the equivalent for your distro.
 
----
-
-## 安装与使用步骤
-
-### 1. 克隆仓库与配置环境
-克隆本项目至本地，并进入工作目录：
+Verify the installation:
 ```bash
-git clone <repository_url>
-cd resume-generator
+pdflatex --version
 ```
-使用 pip 安装必需的 Python 依赖库：
-```
+
+## Quick start
+
+```bash
+# 1. Clone and enter the project
+git clone <repository-url>
+cd Jake-s-Resume-Generator
+
+# 2. Create a virtual environment (recommended)
+python -m venv .venv
+.venv\Scripts\activate     # Windows
+# source .venv/bin/activate  # macOS / Linux
+
+# 3. Install dependencies
 pip install -r requirement.txt
-```
-### 2. 启动 Web 服务
-在工作目录下执行以下命令启动 Streamlit 本地服务：
-```
+
+# 4. Launch the app
 streamlit run app.py
 ```
-程序启动后，系统将自动在默认浏览器中打开 http://localhost:8501 页面。
 
-### 3. 数据填写与生成
-- 在浏览器表单中依次填写个人基本信息、教育背景、工作经历、项目经历及专业技能。
-- 点击页面底部 **🚀 开始生成简历 PDF 按钮**。
-- 编译成功后，点击 **📥 点击下载您的简历 PDF** 即可导出生成的 **my-resume.pdf** 文件
+Open http://localhost:8501 in your browser, fill out the form, and click **Generate Resume PDF**.
 
----
-
-## 项目文件结构
+## Project structure
 
 ```
-Resume-Generator
-├── app.py          # Streamlit 应用程序主逻辑（包含 UI、数据清洗、编译控制）
-├── template.tex    # LaTeX 简历排版模板（采用 Jinja2 自定义语法标记）
-├── data.json       # 持久化存储的简历结构化数据（运行生成后自动生成/更新）
-├── requirement.txt # 项目依赖项声明（Streamlit, Jinja2）
-└── README.md       # 项目说明文档
+Jake-s-Resume-Generator
+├── app.py           # Streamlit UI, data sanitization, LaTeX compilation
+├── template.tex     # Jinja2-templated LaTeX resume (adapted from Sourabh Bajaj)
+├── data.json        # Auto-saved structured resume data (created/updated on generate)
+├── resume.pdf       # Generated output PDF
+├── requirement.txt  # Python dependencies (streamlit, jinja2)
+└── README.md
 ```
+
+## Customizing the template
+
+Edit `template.tex` to change font, layout, section order, or styling. The file uses **Jinja2** delimiters for data injection:
+
+- `<< variable >>` — inserts a value (e.g. `<< heading.name >>`)
+- `((* for item in list *)) ... ((* endfor *))` — loops over lists
+
+After editing, restart the Streamlit server to pick up the changes.
+
+## Troubleshooting
+
+| Symptom | Likely fix |
+|---|---|
+| `pdflatex: command not found` | Install a TeX distribution and add it to `PATH` |
+| Compilation hangs or times out | Large resumes may need extra compile time; the timeout is set to 300 s in `app.py` |
+| `! LaTeX Error: File 'xxx.sty' not found` | Install the missing LaTeX package via your TeX distribution's package manager |
+| PDF download shows old data | Click **Generate Resume PDF** again before downloading |
+| Special characters appear garbled | The auto-escape covers common cases; if you hit a new one, file an issue |
+
+## License
+
+This project is released under the MIT License. The original LaTeX template by [Sourabh Bajaj](https://github.com/sb2nov/resume) is also MIT-licensed.
