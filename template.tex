@@ -136,6 +136,14 @@
     ((* for proj in projects *))
     \resumeSubItem{<< proj.name >>}
       {<< proj.description >>}
+    ((* if proj.items_list *))
+      \resumeItemListStart
+        ((* for item in proj.items_list *))
+        \resumeItem{<< item.topic >>}
+          {<< item.description >>}
+        ((* endfor *))
+      \resumeItemListEnd
+    ((* endif *))
     ((* endfor *))
   \resumeSubHeadingListEnd
 
